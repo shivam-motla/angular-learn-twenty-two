@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 @Component({
   imports: [RouterOutlet],
@@ -9,4 +9,14 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('angular-learn-twenty-two');
+
+  constructor(private readonly router: Router) {}
+
+  navigateToAbout(): Promise<boolean> {
+    return this.router.navigate(['/About']);
+  }
+
+  navigateToWelcome(): Promise<boolean> {
+    return this.router.navigate(['/Welcome']);
+  }
 }
